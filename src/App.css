@@ -36,57 +36,6 @@ body {
 
 
 /* =========================
-   NAVBAR
-========================= */
-
-.navbar {
-  width: min(92%, 1440px);
-  height: clamp(56px, 4.8vw, 72px);
-  margin: clamp(14px, 2vw, 24px) auto 0;
-  padding: 0 clamp(20px, 4vw, 56px);
-
-  background-color: #fff;
-  border-radius: 9px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  position: sticky;
-  top: 16px;
-  z-index: 10;
-}
-
-.logo {
-  font-size: clamp(18px, 1.4vw, 24px);
-  font-weight: 700;
-  color: #111;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 1.8vw, 32px);
-
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #111;
-
-  font-size: clamp(14px, 1.1vw, 17px);
-  font-weight: 500;
-
-  transition: 0.3s;
-}
-
-.nav-links a:hover {
-  color: #888;
-}
-
-
-/* =========================
    HERO SECTION
 ========================= */
 
@@ -745,6 +694,9 @@ body {
   position: absolute;
   top: 50%;
   left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vh, 32px);
   overflow: hidden;
   white-space: nowrap;
   transform: translateY(-50%);
@@ -753,7 +705,7 @@ body {
 }
 
 .outline-text {
-  font-size: clamp(100px, 18vw, 145px);
+  font-size: clamp(120px, 18vw, 220px);
   font-weight: 800;
 
   line-height: 0.95;
@@ -788,43 +740,18 @@ body {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  height: min(140%, 920px);
+  height: min(110%, 920px);
   max-width: 95%;
   object-fit: contain;
   object-position: bottom;
   z-index: 2;
 }
 
-@media (min-width: 769px) {
-  .character-image {
-    bottom: -10%;
-  }
-}
-
-
 /* =========================
    RESPONSIVE DESIGN
 ========================= */
 
 @media (max-width: 768px) {
-
-  .navbar {
-    width: calc(100% - 32px);
-    height: 55px;
-    padding: 0 20px;
-  }
-
-  .logo {
-    font-size: 16px;
-  }
-
-  .nav-links {
-    gap: clamp(10px, 2vw, 14px);
-  }
-
-  .nav-links a {
-    font-size: clamp(10px, 1.6vw, 12px);
-  }
 
   .hero {
     margin-top: 12px;
@@ -925,7 +852,7 @@ body {
   }
 
   .outline-text {
-    font-size: 100px;
+    font-size: clamp(110px, 18vw, 170px);
     -webkit-text-stroke: 1px #111;
   }
 
@@ -939,19 +866,6 @@ body {
 }
 
 @media (max-width: 480px) {
-
-  .navbar {
-    width: calc(100% - 24px);
-    padding: 0 12px;
-  }
-
-  .nav-links {
-    gap: clamp(7px, 2vw, 10px);
-  }
-
-  .nav-links a {
-    font-size: clamp(10px, 3.2vw, 11px);
-  }
 
   .hero {
     margin-top: 10px;
@@ -1061,7 +975,7 @@ body {
   }
 
   .outline-text {
-    font-size: 75px;
+    font-size: clamp(84px, 22vw, 108px);
     letter-spacing: 0;
   }
 
@@ -1100,9 +1014,14 @@ body {
   }
 }
 .marquee-track {
-  display: inline-block;
+  display: flex;
+  width: max-content;
   white-space: nowrap;
   animation: scrollMarquee 20s linear infinite;
+}
+
+.marquee-track--reverse {
+  animation-direction: reverse;
 }
 
 @keyframes scrollMarquee {

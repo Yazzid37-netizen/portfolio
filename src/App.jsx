@@ -1,5 +1,5 @@
 import "./App.css";
-import heroImage from "./assets/image-removebg-preview (1).png";
+import heroImage from "./assets/yazid-laptop-no-background.png";
 import lanyardFront from "./assets/lanyardfront.png";
 import lanyardBack from "./assets/lanyardback.png";
 import htmlLogo from "./assets/html-5.png";
@@ -20,6 +20,8 @@ import instagramLogo from "./assets/instagram (1).png";
 import linkedinLogo from "./assets/linkedin.png";
 import Lanyard from "./components/Lanyard";
 import DecryptedText from "./components/DecryptedText";
+import Navbar from "./components/Navbar";
+import TargetCursor from "./components/TargetCursor";
 import { ArrowUpRight, Mail } from "lucide-react";
 
 const skillLogos = [
@@ -103,28 +105,33 @@ function App() {
     <div className="portfolio">
 
       {/* Navbar */}
-      <nav className="navbar">
-        <div className="logo">Yazid</div>
-        <ul className="nav-links">
-          <li><a href="#about" onClick={(e) => handleNavClick(e, "about")}>about</a></li>
-          <li><a href="#skills" onClick={(e) => handleNavClick(e, "skills")}>skills</a></li>
-          <li><a href="#projects" onClick={(e) => handleNavClick(e, "projects")}>projects</a></li>
-          <li><a href="#contact" onClick={(e) => handleNavClick(e, "contact")}>contact</a></li>
-        </ul>
-      </nav>
+      <Navbar onNavClick={handleNavClick} />
+      <TargetCursor cursorColor="#ffffff" blendMode="difference" />
 
       {/* Hero Section */}
       <section className="hero" id="home">
 
         {/* Background Typography (Marquee Bergerak) */}
-        <div className="background-text">
+        <div className="background-text" aria-hidden="true">
           <div className="marquee-track">
-            <span className="outline-text">I'M YAZID • WELCOME • </span>
-            <span className="outline-text">I'M YAZID • WELCOME • </span>
+            <span className="outline-text">YAZID ILMANY • </span>
+            <span className="outline-text">YAZID ILMANY • </span>
+          </div>
+          <div className="marquee-track marquee-track--reverse">
+            <span className="outline-text">YAZID ILMANY • </span>
+            <span className="outline-text">YAZID ILMANY • </span>
+          </div>
+          <div className="marquee-track">
+            <span className="outline-text">YAZID ILMANY • </span>
+            <span className="outline-text">YAZID ILMANY • </span>
           </div>
         </div>
 
-        <img className="character-image" src={heroImage} alt="Yazid" />
+        <img
+          className="character-image"
+          src={heroImage}
+          alt="Yazid holding a laptop"
+        />
 
       </section>
 
@@ -233,10 +240,18 @@ function App() {
             Have an idea or something you’d like to discuss? Get in touch and
             tell me about it. I’d love to hear from you.
           </p>
-          <a className="contact-cta" href="mailto:yazidilmany37@gmail.com">
+          <a
+            className="contact-cta cursor-target"
+            href="mailto:yazidilmany37@gmail.com"
+            data-cursor-label="CONTACT"
+          >
             Let’s work together <ArrowUpRight size={19} aria-hidden="true" />
           </a>
-          <a className="contact-email" href="mailto:yazidilmany37@gmail.com">
+          <a
+            className="contact-email cursor-target"
+            href="mailto:yazidilmany37@gmail.com"
+            data-cursor-label="EMAIL"
+          >
             <span className="contact-email-icon"><Mail size={21} aria-hidden="true" /></span>
             <span>
               <span className="contact-email-label">EMAIL ME AT</span>
@@ -246,13 +261,14 @@ function App() {
           <div className="contact-socials" aria-label="Social media">
             {socialLinks.map(({ name, url, image }) => (
               <a
-                className="contact-social-link"
+                className="contact-social-link cursor-target"
                 href={url}
                 key={name}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Visit Yazid on ${name} (opens in a new tab)`}
                 title={name}
+                data-cursor-label={name.toUpperCase()}
               >
                 <img src={image} alt="" />
               </a>
@@ -263,33 +279,43 @@ function App() {
         <form className="contact-form" onSubmit={handleContactSubmit}>
           <label htmlFor="contact-name">Your Name</label>
           <input
+            className="cursor-target"
             id="contact-name"
             name="name"
             type="text"
             placeholder="Enter your name"
             autoComplete="name"
             required
+            data-cursor-label="NAME"
           />
 
           <label htmlFor="contact-email">Your E-mail</label>
           <input
+            className="cursor-target"
             id="contact-email"
             name="email"
             type="email"
             placeholder="Enter your e-mail"
             autoComplete="email"
             required
+            data-cursor-label="EMAIL"
           />
 
           <label htmlFor="contact-message">Your Message</label>
           <textarea
+            className="cursor-target"
             id="contact-message"
             name="message"
             placeholder="Write your message here..."
             required
+            data-cursor-label="MESSAGE"
           />
 
-          <button type="submit" className="contact-submit">
+          <button
+            type="submit"
+            className="contact-submit cursor-target"
+            data-cursor-label="SEND"
+          >
             Send Message <ArrowUpRight size={18} aria-hidden="true" />
           </button>
         </form>
@@ -307,13 +333,14 @@ function App() {
             <div className="footer-socials" aria-label="Social media">
               {socialLinks.map(({ name, url, image }) => (
                 <a
-                  className="footer-social-link"
+                  className="footer-social-link cursor-target"
                   href={url}
                   key={name}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Visit Yazid on ${name} (opens in a new tab)`}
                   title={name}
+                  data-cursor-label={name.toUpperCase()}
                 >
                   <img src={image} alt="" />
                 </a>
@@ -332,7 +359,9 @@ function App() {
               <a
                 href={`#${targetId}`}
                 key={targetId}
+                className="cursor-target"
                 onClick={(e) => handleNavClick(e, targetId)}
+                data-cursor-label={label.toUpperCase()}
               >
                 {label}
               </a>
@@ -342,7 +371,11 @@ function App() {
           <address className="footer-details">
             <p>
               <span>E-mail</span>
-              <a href="mailto:yazidilmany37@gmail.com">
+              <a
+                className="cursor-target"
+                href="mailto:yazidilmany37@gmail.com"
+                data-cursor-label="EMAIL"
+              >
                 yazidilmany37@gmail.com
               </a>
             </p>
