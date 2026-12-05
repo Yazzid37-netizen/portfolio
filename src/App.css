@@ -1032,3 +1032,74 @@ body {
     transform: translateX(-50%);
   }
 }
+
+.portfolio {
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.portfolio--dark,
+.portfolio--dark .hero {
+  background-color: #171717;
+}
+
+.portfolio--dark .outline-text {
+  -webkit-text-stroke-color: #e8e8e8;
+}
+
+.portfolio--light .about-section,
+.portfolio--light .skills-section,
+.portfolio--light .projects-section,
+.portfolio--light .contact-section {
+  color: #1a1a1a;
+  background-color: #f0f0f0;
+}
+
+.portfolio--light .site-footer {
+  color: #1a1a1a;
+  background-color: #e3e3e3;
+}
+
+.portfolio--light .about-copy > p:not(.about-eyebrow),
+.portfolio--light .skills-intro p,
+.portfolio--light .contact-description,
+.portfolio--light .contact-eyebrow,
+.portfolio--light .footer-intro > p,
+.portfolio--light .footer-copyright {
+  color: #555;
+}
+
+.portfolio--light .contact-email-icon {
+  border-color: #777;
+  color: #222;
+}
+
+.portfolio--light .contact-email-label {
+  color: #666;
+}
+
+.portfolio--light .contact-social-link {
+  border-color: #aaa;
+}
+
+.portfolio--light .contact-cta {
+  border-color: #222;
+}
+
+.portfolio--light .contact-cta:hover {
+  color: #fff;
+  background-color: #222;
+}
+
+.portfolio--light .footer-navigation a {
+  color: #222;
+}
+
+.portfolio--light .footer-details {
+  color: #333;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio {
+    transition: none;
+  }
+}

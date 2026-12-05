@@ -1,4 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
+import { Moon, Sun } from 'lucide-react';
+import logo from '../assets/logo porto.png';
 import GlassSurface from './GlassSurface';
 import './Navbar.css';
 
@@ -10,28 +12,12 @@ const navItems = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const Navbar = ({ onNavClick }) => {
+const Navbar = ({ onNavClick, theme, onThemeToggle }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [darkBackground, setDarkBackground] = useState(false);
-  const navbarRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
-
-      const navbar = navbarRef.current;
-      if (!navbar) return;
-
-      const navbarCenter = navbar.getBoundingClientRect().top + navbar.offsetHeight / 2;
-      const darkSections = document.querySelectorAll(
-        '.about-section, .skills-section, .projects-section, .contact-section, .site-footer'
-      );
-      const overDarkSection = Array.from(darkSections).some((section) => {
-        const bounds = section.getBoundingClientRect();
-        return bounds.top <= navbarCenter && bounds.bottom >= navbarCenter;
-      });
-
-      setDarkBackground(overDarkSection);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -51,8 +37,7 @@ const Navbar = ({ onNavClick }) => {
 
   return (
     <nav
-      ref={navbarRef}
-      className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${darkBackground ? 'navbar--dark' : ''}`}
+      className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${theme === 'dark' ? 'navbar--dark' : ''}`}
       role="navigation"
       aria-label="Main navigation"
     >
@@ -71,25 +56,52 @@ const Navbar = ({ onNavClick }) => {
         style={{ width: '100%', height: '100%' }}
       >
         <div className="navbar__content">
-          <div className="navbar__brand" aria-label="Home">
+          <a
+            className="navbar__brand"
+            href="#home"
+            onClick={(e) => handleClick(e, 'home')}
+            aria-label="Yazid - Home"
+          >
+            <img className="navbar__brand-logo" src={logo} alt="" />
             <span className="navbar__logo">Yazid</span>
+          </a>
+          <div className="navbar__actions">
+            <ul className="navbar__links" role="menubar">
+              {navItems.map(({ id, label }) => (
+                <li key={id} role="none">
+                  <a
+                    href={`#${id}`}
+                    role="menuitem"
+                    className="navbar__link cursor-target"
+                    onClick={(e) => handleClick(e, id)}
+                    aria-label={`Go to ${label} section`}
+                    data-cursor-label={label.toUpperCase()}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <button
+              className="navbar__theme-toggle cursor-target"
+              type="button"
+              onClick={onThemeToggle}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              {theme === 'dark'
+                ? <Sun size={20} aria-hidden="true" />
+                : <Moon size={20} aria-hidden="true" />}
+            </button>
+            <a
+              className="navbar__hire cursor-target"
+              href="#contact"
+              onClick={(e) => handleClick(e, 'contact')}
+              data-cursor-label="HIRE ME"
+            >
+              Hire Me
+            </a>
           </div>
-          <ul className="navbar__links" role="menubar">
-            {navItems.map(({ id, label }) => (
-              <li key={id} role="none">
-                <a
-                  href={`#${id}`}
-                  role="menuitem"
-                  className="navbar__link cursor-target"
-                  onClick={(e) => handleClick(e, id)}
-                  aria-label={`Go to ${label} section`}
-                  data-cursor-label={label.toUpperCase()}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </GlassSurface>
     </nav>

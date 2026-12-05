@@ -23,6 +23,7 @@ import DecryptedText from "./components/DecryptedText";
 import Navbar from "./components/Navbar";
 import TargetCursor from "./components/TargetCursor";
 import { ArrowUpRight, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const skillLogos = [
   { name: "HTML5", image: htmlLogo },
@@ -81,6 +82,15 @@ const socialLinks = [
 ];
 
 function App() {
+  const [theme, setTheme] = useState(() => (
+    window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light"
+  ));
+
+  useEffect(() => {
+    window.localStorage.setItem("portfolio-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
+
   const handleNavClick = (e, targetId) => {
     e.preventDefault();
     const target = document.getElementById(targetId);
@@ -102,10 +112,16 @@ function App() {
   };
 
   return (
-    <div className="portfolio">
+    <div className={`portfolio portfolio--${theme}`}>
 
       {/* Navbar */}
-      <Navbar onNavClick={handleNavClick} />
+      <Navbar
+        onNavClick={handleNavClick}
+        theme={theme}
+        onThemeToggle={() => setTheme((currentTheme) => (
+          currentTheme === "light" ? "dark" : "light"
+        ))}
+      />
       <TargetCursor cursorColor="#ffffff" blendMode="difference" />
 
       {/* Hero Section */}
