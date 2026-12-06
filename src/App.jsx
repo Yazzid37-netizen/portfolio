@@ -21,7 +21,7 @@ import linkedinLogo from "./assets/linkedin.png";
 import Lanyard from "./components/Lanyard";
 import DecryptedText from "./components/DecryptedText";
 import Navbar from "./components/Navbar";
-import TargetCursor from "./components/TargetCursor";
+import Crosshair from "./components/Crosshair";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -113,6 +113,7 @@ function App() {
 
   return (
     <div className={`portfolio portfolio--${theme}`}>
+      <Crosshair targetSelector="*" blendMode="difference" hideCursor />
 
       {/* Navbar */}
       <Navbar
@@ -122,8 +123,6 @@ function App() {
           currentTheme === "light" ? "dark" : "light"
         ))}
       />
-      <TargetCursor cursorColor="#ffffff" blendMode="difference" />
-
       {/* Hero Section */}
       <section className="hero" id="home">
 
