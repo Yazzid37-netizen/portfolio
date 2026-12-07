@@ -20,10 +20,11 @@ import instagramLogo from "./assets/instagram (1).png";
 import linkedinLogo from "./assets/linkedin.png";
 import Lanyard from "./components/Lanyard";
 import DecryptedText from "./components/DecryptedText";
+import TextType from "./components/TextType";
 import Navbar from "./components/Navbar";
 import Crosshair from "./components/Crosshair";
 import { ArrowUpRight, Mail } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const skillLogos = [
   { name: "HTML5", image: htmlLogo },
@@ -81,15 +82,82 @@ const socialLinks = [
   },
 ];
 
+const educationHistory = [
+  {
+    year: "2022",
+    date: "2022 - 2025",
+    title: "SMK Negeri 1 Bantul",
+    description: "Software Engineering",
+  },
+  {
+    year: "2025",
+    date: "2025 - Present",
+    title: "Higher Education",
+    description: "Continuing my studies and building real-world digital products",
+  },
+  {
+    year: "2027",
+    date: "2027",
+    title: "Future Milestone",
+    description: "Ready to grow, collaborate, and create meaningful experiences",
+  },
+];
+
 function App() {
   const [theme, setTheme] = useState(() => (
     window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light"
   ));
+  const educationRef = useRef(null);
 
   useEffect(() => {
     window.localStorage.setItem("portfolio-theme", theme);
     document.documentElement.style.colorScheme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    const section = educationRef.current;
+    if (!section) return;
+
+    let frame = 0;
+    const cards = [...section.querySelectorAll(".education-card")];
+
+    const updateTimeline = () => {
+      const rect = section.getBoundingClientRect();
+      const viewportMark = window.innerHeight * 0.72;
+      const progress = (viewportMark - rect.top) / rect.height;
+      section.style.setProperty("--timeline-progress", String(Math.max(0, Math.min(1, progress))));
+
+      cards.forEach((card) => {
+        const cardRect = card.getBoundingClientRect();
+        if (cardRect.top < viewportMark && cardRect.bottom > 0) {
+          card.classList.add("education-card--active");
+        }
+      });
+      frame = 0;
+    };
+
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateTimeline);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("education-card--visible");
+      });
+    }, { threshold: 0.25 });
+
+    cards.forEach((card) => observer.observe(card));
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    updateTimeline();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const handleNavClick = (e, targetId) => {
     e.preventDefault();
@@ -250,7 +318,22 @@ function App() {
       <section className="contact-section" id="contact">
         <div className="contact-copy">
           <p className="contact-eyebrow">LET'S CONNECT</p>
-          <h2>Let’s Build<br />Something Together</h2>
+          <h2>
+            <TextType
+              as="span"
+              className="contact-type-title"
+              text={[
+                "Let’s Build\nSomething Together",
+                "Build Some Amazing\nExperiences!",
+              ]}
+              typingSpeed={65}
+              deletingSpeed={35}
+              pauseDuration={1800}
+              startOnVisible
+              cursorStyle="bar"
+              cursorColor="currentColor"
+            />
+          </h2>
           <p className="contact-description">
             Have an idea or something you’d like to discuss? Get in touch and
             tell me about it. I’d love to hear from you.
