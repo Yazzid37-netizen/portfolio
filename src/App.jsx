@@ -11,8 +11,9 @@ import gitLogo from "./assets/git.png";
 import javascriptLogo from "./assets/js.png";
 import mysqlLogo from "./assets/mysql.png";
 import githubLogo from "./assets/github.png";
-import phpLogo from "./assets/php.jpg";
+import phpLogo from "./assets/php.png";
 import phpMyAdminLogo from "./assets/phpmyadmin.png";
+import laragonLogo from "./assets/laragon.png";
 import fotoyuImage from "./assets/digidaw.jpg";
 import pawiroImage from "./assets/logopcer.jpg";
 import lakuPandaiImage from "./assets/lakupandai.png";
@@ -23,6 +24,8 @@ import DecryptedText from "./components/DecryptedText";
 import TextType from "./components/TextType";
 import Navbar from "./components/Navbar";
 import Crosshair from "./components/Crosshair";
+import LogoLoop from "./components/LogoLoop";
+import ScrollStack, { ScrollStackItem } from "./components/ScrollStack";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -38,27 +41,38 @@ const skillLogos = [
   { name: "GitHub", image: githubLogo },
   { name: "PHP", image: phpLogo },
   { name: "phpMyAdmin", image: phpMyAdminLogo },
+  { name: "Laragon", image: laragonLogo },
 ];
 
+const logoLoopItems = skillLogos.map(({ name, image }) => ({
+  src: image,
+  alt: name,
+  title: name,
+}));
+
 const projects = [
-  {
-    name: "FOTOYU",
-    image: fotoyuImage,
-    imageAlt: "FOTOYU photography service",
-    description:
-      "Capturing every high-energy moment of runners across Yogyakarta—from the starting line to the finish line celebration with fast, sharp, and professional event photography.",
-  },
   {
     name: "Pawiro camera & equipments rental",
     image: pawiroImage,
     imageAlt: "Pawiro camera and equipment rental logo",
+    date: "01 / 2026",
+    role: "Fullstack Developer",
     description:
       "A Laravel & Tailwind web platform for camera rental, featuring real-time calendar booking and automated gear inventory tracking.",
+  },
+  {
+    name: "Yazid Digidaw",
+    image: fotoyuImage,
+    imageAlt: "Yazid Digidaw photography service",
+    role: "fotografer fotoyu",
+    description:
+      "Capturing every high-energy moment of runners across Yogyakarta—from the starting line to the finish line celebration with fast, sharp, and professional event photography.",
   },
   {
     name: "LakuPandai BPD SMKN 1 Bantul",
     image: lakuPandaiImage,
     imageAlt: "LakuPandai banking website",
+    role: "IT Support",
     description:
       "Digital banking agency concept for SMKN 1 Bantul & Bank BPD. Designed with end-to-end Figma workflows, detailed PRDs, and a student-centered UI.",
   },
@@ -113,6 +127,28 @@ function App() {
     window.localStorage.setItem("portfolio-theme", theme);
     document.documentElement.style.colorScheme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    const elements = [...document.querySelectorAll(".scroll-reveal")];
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (motionPreference.matches || !("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const section = educationRef.current;
@@ -219,7 +255,7 @@ function App() {
       </section>
 
       <section className="about-section" id="about">
-        <div className="about-copy">
+        <div className="about-copy scroll-reveal">
           <p className="about-eyebrow">WHO AM I?</p>
           <h1>
             I’M
@@ -247,7 +283,7 @@ function App() {
           </p>
         </div>
 
-        <div className="about-lanyard" aria-label="Kartu identitas Yazid">
+        <div className="about-lanyard scroll-reveal scroll-reveal--delay-1" aria-label="Kartu identitas Yazid">
           <Lanyard
             frontImage={lanyardFront}
             backImage={lanyardBack}
@@ -261,7 +297,7 @@ function App() {
       </section>
 
       <section className="skills-section" id="skills">
-        <div className="skills-overview">
+        <div className="skills-overview scroll-reveal">
           <div className="skills-intro">
             <h2>What Can I Do?</h2>
             <p>
@@ -280,7 +316,7 @@ function App() {
           </div>
         </div>
 
-        <article className="skills-card">
+        <article className="skills-card scroll-reveal scroll-reveal--delay-1">
           <h3>Web Development<br />&amp; System Design</h3>
           <p>
             Building responsive, end-to-end web applications—from wireframing
@@ -297,26 +333,70 @@ function App() {
         </article>
       </section>
 
+      <div className="skills-divider scroll-reveal" aria-label="Skills logo loop">
+        <LogoLoop
+          logos={logoLoopItems}
+          speed={55}
+          direction="left"
+          logoHeight={42}
+          gap={44}
+          pauseOnHover
+          scaleOnHover
+          fadeOut
+          fadeOutWidth={0.12}
+          labels="below"
+          ariaLabel="Technology and tools"
+        />
+      </div>
+
       <section className="projects-section" id="projects" aria-label="Projects">
-        <div className="projects-grid">
-          {projects.map(({ name, image, imageAlt, description }, index) => (
-            <article
-              className="project-card"
+        <ScrollStack
+          className="projects-stack"
+          itemDistance={18}
+          itemStackDistance={28}
+          stackPosition="10%"
+          itemScale={0.04}
+          baseScale={0.96}
+          dimAmount={0.14}
+          holdDistance={240}
+          useWindowScroll
+        >
+          {projects.map(({ name, image, imageAlt, date, role, description }) => (
+            <ScrollStackItem
+              itemClassName="project-card"
               key={name}
-              style={{ "--project-index": index }}
+              style={{ height: "clamp(240px, 34vw, 270px)" }}
             >
-              <h2>{name}</h2>
-              <div className="project-image-wrap">
-                <img src={image} alt={imageAlt} loading="lazy" />
+              <div className="project-card__content scroll-reveal">
+                <div className="project-card__heading">
+                  <h2>{name}</h2>
+                  {date && <time>{date}</time>}
+                </div>
+                <div className="project-card__body">
+                  <div className="project-image-wrap">
+                    <img src={image} alt={imageAlt} loading="lazy" />
+                  </div>
+                  <div className="project-card__details">
+                    <p className="project-card__role">
+                      <span>role</span>
+                      <span aria-hidden="true">:</span>
+                      <span>{role}</span>
+                    </p>
+                    <p className="project-card__description">{description}</p>
+                  </div>
+                  <div className="project-card__tech">
+                    <p><span>Tech</span><span aria-hidden="true">:</span></p>
+                    <img src={laravelLogo} alt="Laravel" loading="lazy" />
+                  </div>
+                </div>
               </div>
-              <p>{description}</p>
-            </article>
+            </ScrollStackItem>
           ))}
-        </div>
+        </ScrollStack>
       </section>
 
       <section className="contact-section" id="contact">
-        <div className="contact-copy">
+        <div className="contact-copy scroll-reveal">
           <p className="contact-eyebrow">LET'S CONNECT</p>
           <h2>
             <TextType
@@ -374,7 +454,7 @@ function App() {
           </div>
         </div>
 
-        <form className="contact-form" onSubmit={handleContactSubmit}>
+        <form className="contact-form scroll-reveal scroll-reveal--delay-1" onSubmit={handleContactSubmit}>
           <label htmlFor="contact-name">Your Name</label>
           <input
             className="cursor-target"
@@ -421,7 +501,7 @@ function App() {
 
       <footer className="site-footer">
         <div className="footer-main">
-          <div className="footer-intro">
+          <div className="footer-intro scroll-reveal">
             <h2>What are you waiting for?</h2>
             <p>
               Let’s connect and collaborate to turn your ideas into functional
@@ -446,7 +526,7 @@ function App() {
             </div>
           </div>
 
-          <nav className="footer-navigation" aria-label="Footer navigation">
+          <nav className="footer-navigation scroll-reveal scroll-reveal--delay-1" aria-label="Footer navigation">
             {[
               ["Home", "home"],
               ["About me", "about"],
@@ -466,7 +546,7 @@ function App() {
             ))}
           </nav>
 
-          <address className="footer-details">
+          <address className="footer-details scroll-reveal scroll-reveal--delay-2">
             <p>
               <span>E-mail</span>
               <a
@@ -484,7 +564,7 @@ function App() {
           </address>
         </div>
 
-        <p className="footer-copyright">
+        <p className="footer-copyright scroll-reveal">
           ©{new Date().getFullYear()} Yazid - Portofolio All Rights Reserved
         </p>
       </footer>
