@@ -38,6 +38,7 @@ const ScrollStack = ({
   itemStackDistance = 24,
   stackPosition = '15%',
   itemScale = 0.05,
+  itemTranslateY = 0,
   baseScale = 0.8,
   dimAmount = 0.2,
   blurAmount = 0,
@@ -62,6 +63,7 @@ const ScrollStack = ({
       itemStackDistance,
       stackPosition,
       itemScale,
+      itemTranslateY,
       baseScale,
       dimAmount,
       blurAmount,
@@ -164,6 +166,7 @@ const ScrollStack = ({
         const depth = depths[i];
         const lean = Math.min(depth, 1);
         const scale = Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
+        const translateY = depth * settings.itemTranslateY;
         const tilt = -lean * settings.tiltAmount;
         const turn = lean * settings.rotationAmount * (i % 2 ? -1 : 1);
         const blur = depth * settings.blurAmount;
@@ -171,7 +174,7 @@ const ScrollStack = ({
         const transform =
           depth < 0.0005
             ? ''
-            : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+            : `translate3d(0, ${translateY.toFixed(1)}px, 0) perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
         write(`transform${i}`, transform, value => {
           card.style.transform = value;
         });

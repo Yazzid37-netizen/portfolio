@@ -5,14 +5,14 @@ import GlassSurface from './GlassSurface';
 import './Navbar.css';
 
 const navItems = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', key: 'home' },
+  { id: 'about', key: 'about' },
+  { id: 'skills', key: 'skills' },
+  { id: 'projects', key: 'projects' },
+  { id: 'contact', key: 'contact' },
 ];
 
-const Navbar = ({ onNavClick, theme, onThemeToggle }) => {
+const Navbar = ({ onNavClick, theme, onThemeToggle, copy }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -39,7 +39,7 @@ const Navbar = ({ onNavClick, theme, onThemeToggle }) => {
     <nav
       className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${theme === 'dark' ? 'navbar--dark' : ''}`}
       role="navigation"
-      aria-label="Main navigation"
+      aria-label={copy.mainNav}
     >
       <GlassSurface
         width="100%"
@@ -60,24 +60,24 @@ const Navbar = ({ onNavClick, theme, onThemeToggle }) => {
             className="navbar__brand"
             href="#home"
             onClick={(e) => handleClick(e, 'home')}
-            aria-label="Yazid - Home"
+            aria-label={copy.brandHome}
           >
             <img className="navbar__brand-logo" src={logo} alt="" />
-            <span className="navbar__logo">Yazid</span>
+            <span className="navbar__logo">Yazid.dev</span>
           </a>
           <div className="navbar__actions">
             <ul className="navbar__links" role="menubar">
-              {navItems.map(({ id, label }) => (
+              {navItems.map(({ id, key }) => (
                 <li key={id} role="none">
                   <a
                     href={`#${id}`}
                     role="menuitem"
                     className="navbar__link cursor-target"
                     onClick={(e) => handleClick(e, id)}
-                    aria-label={`Go to ${label} section`}
-                    data-cursor-label={label.toUpperCase()}
+                    aria-label={`${copy.goTo} ${copy[key]} section`}
+                    data-cursor-label={copy[key].toUpperCase()}
                   >
-                    {label}
+                    {copy[key]}
                   </a>
                 </li>
               ))}
@@ -86,8 +86,8 @@ const Navbar = ({ onNavClick, theme, onThemeToggle }) => {
               className="navbar__theme-toggle cursor-target"
               type="button"
               onClick={onThemeToggle}
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              aria-label={theme === 'dark' ? copy.switchToLight : copy.switchToDark}
+              title={theme === 'dark' ? copy.switchToLight : copy.switchToDark}
             >
               {theme === 'dark'
                 ? <Sun size={20} aria-hidden="true" />
@@ -97,9 +97,9 @@ const Navbar = ({ onNavClick, theme, onThemeToggle }) => {
               className="navbar__hire cursor-target"
               href="#contact"
               onClick={(e) => handleClick(e, 'contact')}
-              data-cursor-label="HIRE ME"
+              data-cursor-label={copy.hire.toUpperCase()}
             >
-              Hire Me
+              {copy.hire}
             </a>
           </div>
         </div>

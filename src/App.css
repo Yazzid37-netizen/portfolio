@@ -266,14 +266,14 @@ body {
 
 .projects-section {
   min-height: auto;
-  padding: 0 4.5% 28px;
+  padding: clamp(44px, 7vw, 88px) 4.5% clamp(56px, 8vw, 100px);
   color: #171717;
   background-color: #e9e9e9;
   scroll-margin-top: 88px;
 }
 
 .projects-stack {
-  width: min(100%, 1240px);
+  width: min(100%, 1320px);
   margin: 0 auto;
 }
 
@@ -281,14 +281,16 @@ body {
   padding-inline: 0;
 }
 
-.project-card {
+.scroll-stack-card.project-card {
   min-width: 0;
-  padding: clamp(28px, 6.5vw, 42px);
-  border: 0;
+  height: auto;
+  min-height: clamp(410px, 37vw, 480px);
+  padding: clamp(28px, 4vw, 52px);
+  border: 1px solid rgb(0 0 0 / 8%);
   border-radius: clamp(20px, 3vw, 28px);
   background-color: #fff;
   color: #171717;
-  box-shadow: 0 18px 48px rgb(0 0 0 / 8%);
+  box-shadow: 0 16px 42px rgb(0 0 0 / 9%);
   transform-origin: 50% 0;
 }
 
@@ -299,91 +301,266 @@ body {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(18px, 3vw, 28px);
+  gap: clamp(22px, 3vw, 36px);
 }
 
 .project-card__heading {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: clamp(16px, 3vw, 36px);
+  padding-bottom: clamp(18px, 2.4vw, 28px);
+  border-bottom: 1px solid rgb(0 0 0 / 9%);
 }
 
 .project-card__heading h2 {
   min-width: 0;
-  font-size: clamp(16px, 1.7vw, 21px);
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: clamp(23px, 2.5vw, 34px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
 }
 
-.project-card__heading time {
+.project-card__metadata {
   flex: 0 0 auto;
-  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
   line-height: 1.4;
+}
+
+.project-card__metadata time,
+.project-card__role,
+.project-card__tech li {
+  padding: 8px 13px;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 999px;
+  background-color: #f3f3f3;
+}
+
+.project-card__role {
+  font-weight: 600;
+}
+
+.project-card__metadata time {
+  color: #555;
+  white-space: nowrap;
 }
 
 .project-card__body {
   display: grid;
-  grid-template-columns: minmax(90px, 0.85fr) minmax(0, 1.6fr) minmax(76px, 0.75fr);
-  align-items: start;
-  gap: clamp(14px, 2.2vw, 28px);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 56px);
+  flex: 1;
 }
 
 .project-image-wrap {
   width: 100%;
-  height: clamp(84px, 12vw, 120px);
-  display: grid;
-  place-items: center;
+  height: clamp(250px, 30vw, 360px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid rgb(0 0 0 / 7%);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f8f8f8, #ededed);
 }
 
 .project-image-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.project-card__details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.project-card__description {
+  color: #444;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.7;
+}
+
+.project-card__tech {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.project-card__tech ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.project-card__tech-label {
+  color: #666;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-card__tech li {
+  padding: 7px 12px;
+  color: #333;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover .project-image-wrap img {
+    transform: scale(1.04);
+  }
+}
+
+/* =========================
+   CERTIFICATES SECTION
+========================= */
+
+.certificates-section {
+  padding: clamp(56px, 8vw, 104px) 7%;
+  color: #171717;
+  background-color: #e9e9e9;
+  scroll-margin-top: 88px;
+}
+
+.certificates-heading {
+  width: min(100%, 1180px);
+  margin: 0 auto clamp(28px, 4vw, 44px);
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.certificates-eyebrow {
+  margin-bottom: 8px;
+  color: #666;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.certificates-heading h2 {
+  font-size: clamp(25px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.certificates-heading-rule {
+  height: 1px;
+  flex: 1;
+  background-color: currentColor;
+  opacity: 0.35;
+}
+
+.certificates-grid {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.certificate-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 20px;
+  color: #171717;
+  background-color: #fff;
+  box-shadow: 0 14px 36px rgb(0 0 0 / 7%);
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+
+.certificate-card__image {
+  aspect-ratio: 1.5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(0 0 0 / 7%);
+  background-color: #f5f5f5;
+}
+
+.certificate-card__image img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   transition: transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
-.project-card__role {
-  display: grid;
-  grid-template-columns: 38px 8px minmax(0, 1fr);
-  gap: 7px;
-  margin-bottom: 12px;
+.certificate-card__content {
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.certificate-card__issuer {
+  margin-bottom: 10px;
+  color: #666;
   font-size: 12px;
-  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
-.project-card__description {
-  color: #444;
-  font-size: clamp(11px, 1vw, 13px);
-  line-height: 1.35;
+.certificate-card__content h3 {
+  min-height: 2.5em;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-.project-card__tech {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
+.certificate-card__content time {
+  display: block;
+  margin-top: 8px;
+  color: #666;
+  font-size: 13px;
 }
 
-.project-card__tech p {
-  grid-column: 1 / -1;
+.certificate-card__tags {
+  margin-top: 18px;
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
 }
 
-.project-card__tech img {
-  width: clamp(28px, 4vw, 42px);
-  height: clamp(28px, 4vw, 42px);
-  object-fit: contain;
+.certificate-card__tags li {
+  padding: 7px 11px;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 999px;
+  color: #333;
+  background-color: #f3f3f3;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-card:hover .project-image-wrap img {
-    transform: scale(1.04);
+  .certificate-card:hover {
+    transform: translateY(-6px);
+    border-color: rgb(0 0 0 / 16%);
+    box-shadow: 0 22px 48px rgb(0 0 0 / 12%);
+  }
+
+  .certificate-card:hover .certificate-card__image img {
+    transform: scale(1.025);
   }
 }
 
@@ -843,7 +1020,27 @@ body {
 
   .projects-section {
     min-height: auto;
-    padding: 0 6% 32px;
+    padding: 56px 6% 64px;
+  }
+
+  .certificates-section {
+    padding: 64px 8%;
+  }
+
+  .scroll-stack-card.project-card {
+    min-height: 0;
+  }
+
+  .project-card__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-image-wrap {
+    height: clamp(220px, 48vw, 340px);
+  }
+
+  .project-card__details {
+    gap: 20px;
   }
 
   .skills-card {
@@ -936,35 +1133,47 @@ body {
   }
 
   .projects-section {
-    padding: 0 4% 28px;
+    padding: 44px 4% 52px;
   }
 
-  .project-card {
-    padding: 20px;
+  .certificates-section {
+    padding: 52px 7%;
   }
 
-  .project-card__body {
-    grid-template-columns: minmax(68px, 0.75fr) minmax(0, 1.7fr) minmax(52px, 0.6fr);
-    gap: 12px;
+  .certificates-heading {
+    gap: 16px;
   }
 
-  .project-card__role {
-    grid-template-columns: 31px 7px minmax(0, 1fr);
-    gap: 5px;
-    font-size: 10px;
+  .certificates-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .certificate-card__content h3 {
+    min-height: 0;
+  }
+
+  .scroll-stack-card.project-card {
+    padding: 22px;
+  }
+
+  .project-card__heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .project-card__metadata {
+    justify-content: flex-start;
+    font-size: 12px;
   }
 
   .project-card__description {
-    font-size: 10px;
+    font-size: 15px;
   }
 
-  .project-card__tech {
-    font-size: 10px;
-  }
-
-  .project-card__tech img {
-    width: 30px;
-    height: 30px;
+  .project-card__tech li {
+    font-size: 12px;
   }
 
   .skills-logos {
@@ -1068,10 +1277,62 @@ body {
   .contact-submit,
   .footer-social-link,
   .footer-navigation a,
-  .footer-details a {
+  .footer-details a,
+  .language-toggle {
     transition: none;
   }
 
+}
+
+.language-toggle {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 60;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 999px;
+  color: #171717;
+  background-color: rgb(255 255 255 / 92%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+  backdrop-filter: blur(14px);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.language-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
+}
+
+.language-toggle:focus-visible {
+  outline: 2px solid #007aff;
+  outline-offset: 4px;
+}
+
+.portfolio--dark .language-toggle {
+  border-color: rgb(255 255 255 / 18%);
+  color: #f5f5f5;
+  background-color: rgb(39 39 39 / 94%);
+}
+
+@media (max-width: 480px) {
+  .language-toggle {
+    right: 14px;
+    bottom: 14px;
+    min-width: 50px;
+    min-height: 40px;
+  }
 }
 .marquee-track {
   display: flex;
@@ -1109,6 +1370,7 @@ body {
 .portfolio--light .about-section,
 .portfolio--light .skills-section,
 .portfolio--light .projects-section,
+.portfolio--light .certificates-section,
 .portfolio--light .contact-section {
   color: #1a1a1a;
   background-color: #f0f0f0;
@@ -1119,13 +1381,66 @@ body {
   background-color: #171717;
 }
 
+.portfolio--dark .certificates-section {
+  color: #f5f5f5;
+  background-color: #171717;
+}
+
+.portfolio--dark .certificates-eyebrow,
+.portfolio--dark .certificate-card__issuer,
+.portfolio--dark .certificate-card__content time {
+  color: #c8c8c8;
+}
+
+.portfolio--dark .certificate-card {
+  border-color: rgb(255 255 255 / 10%);
+  color: #f5f5f5;
+  background-color: #272727;
+  box-shadow: 0 14px 36px rgb(0 0 0 / 24%);
+}
+
+.portfolio--dark .certificate-card__image {
+  border-bottom-color: rgb(255 255 255 / 10%);
+  background-color: #1d1d1d;
+}
+
+.portfolio--dark .certificate-card__tags li {
+  border-color: rgb(255 255 255 / 10%);
+  color: #e7e7e7;
+  background-color: #353535;
+}
+
 .portfolio--dark .project-card {
   color: #f5f5f5;
   background-color: #272727;
+  border-color: rgb(255 255 255 / 10%);
+  box-shadow: 0 16px 42px rgb(0 0 0 / 24%);
 }
 
 .portfolio--dark .project-card__description {
   color: #c8c8c8;
+}
+
+.portfolio--dark .project-card__heading {
+  border-bottom-color: rgb(255 255 255 / 12%);
+}
+
+.portfolio--dark .project-card__metadata time,
+.portfolio--dark .project-card__role,
+.portfolio--dark .project-card__tech li {
+  border-color: rgb(255 255 255 / 10%);
+  color: #e7e7e7;
+  background-color: #353535;
+}
+
+.portfolio--dark .project-card__metadata time,
+.portfolio--dark .project-card__tech-label {
+  color: #c8c8c8;
+}
+
+.portfolio--dark .project-image-wrap {
+  border-color: rgb(255 255 255 / 10%);
+  background: linear-gradient(145deg, #383838, #303030);
 }
 
 .portfolio--light .skills-divider {
