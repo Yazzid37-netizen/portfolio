@@ -14,6 +14,9 @@ import githubLogo from "./assets/github.png";
 import phpLogo from "./assets/php.png";
 import phpMyAdminLogo from "./assets/phpmyadmin.png";
 import laragonLogo from "./assets/laragon.png";
+import reactLogo from "./assets/react logo.png";
+import viteLogo from "./assets/vite logo.png";
+import vercelLogo from "./assets/Vercel-Logo.png";
 import fotoyuImage from "./assets/digidaw.jpg";
 import pawiroImage from "./assets/logopcer.jpg";
 import lakuPandaiImage from "./assets/lakupandai.png";
@@ -44,6 +47,9 @@ const skillLogos = [
   { name: "PHP", image: phpLogo },
   { name: "phpMyAdmin", image: phpMyAdminLogo },
   { name: "Laragon", image: laragonLogo },
+  { name: "React", image: reactLogo },
+  { name: "Vite", image: viteLogo },
+  { name: "Vercel", image: vercelLogo },
 ];
 
 const logoLoopItems = skillLogos.map(({ name, image }) => ({

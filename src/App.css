@@ -174,11 +174,13 @@ body {
 .skills-logos {
   display: grid;
   grid-template-columns: repeat(3, 72px);
+  justify-content: center;
   gap: 12px;
   margin-top: 40px;
 }
 
 .skill-logo {
+  position: relative;
   width: 72px;
   height: 72px;
   display: grid;
@@ -186,6 +188,17 @@ body {
   overflow: hidden;
   border-radius: 14px;
   background-color: #fff;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skill-logo:hover {
+    z-index: 1;
+    transform: scale(1.14);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  }
 }
 
 .skill-logo img {
